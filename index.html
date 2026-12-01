@@ -72,7 +72,8 @@ header .lead b { color: var(--fg); }
 .upd { font-size: 13px; color: var(--muted); }
 .nextgoal b { color: var(--accent); }
 .official { display: grid; gap: 6px; }
-.official iframe { width: 100%; max-width: 500px; height: 100px; border: 0; background: transparent; }
+.official .fit { width: 100%; max-width: 500px; height: 100px; overflow: hidden; }
+.official iframe { width: 500px; height: 100px; border: 0; background: transparent; transform-origin: 0 0; display: block; }
 
 .ladder, .plan { display: flex; flex-direction: column; }
 .rung { display: grid; grid-template-columns: 34px 92px 1fr; gap: 10px; align-items: baseline; padding: 11px 16px; border-bottom: 2px solid var(--line); }
@@ -132,8 +133,8 @@ footer { color: var(--muted); font-size: 13px; text-align: center; display: grid
     <p class="nextgoal" id="nextgoal"></p>
     <div class="official">
       <span class="k">Jauge officielle en direct</span>
-      <iframe title="Jauge officielle Téléthon Cup" loading="lazy"
-        src="https://widgets.afm-telethon.fr/widget/AriLeGrand/objectif?text=Objectif%20T%C3%A9l%C3%A9thon&orient=h&fontsize=16&amount=1000&textcolor=255%2C226%2C184&bgcolor=24%2C14%2C8%2F0.86&totalcolor=255%2C176%2C102"></iframe>
+      <div class="fit" id="fit"><iframe title="Jauge officielle Téléthon Cup" loading="lazy"
+        src="https://widgets.afm-telethon.fr/widget/AriLeGrand/objectif?text=Objectif%20T%C3%A9l%C3%A9thon&orient=h&fontsize=16&amount=1000&textcolor=255%2C226%2C184&bgcolor=24%2C14%2C8%2F0.86&totalcolor=255%2C176%2C102"></iframe></div>
     </div>
   </section>
 
@@ -299,6 +300,13 @@ footer { color: var(--muted); font-size: 13px; text-align: center; display: grid
       nx.appendChild(el("b", null, nxt.querySelector(".d").textContent));
     } else nx.hidden = true;
   }
+
+  // La jauge officielle fait 500 px de large : on la réduit pour qu'elle tienne sur un téléphone
+  function fitGauge() {
+    var box = $("fit"), f = box.querySelector("iframe"), k = Math.min(1, box.clientWidth / 500);
+    f.style.transform = "scale(" + k + ")"; box.style.height = Math.round(100 * k) + "px";
+  }
+  fitGauge(); window.addEventListener("resize", fitGauge);
 
   renderMoney(); loadTotal(); tick();
   setInterval(tick, 30000);
