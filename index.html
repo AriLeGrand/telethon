@@ -4,15 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Marathon Téléthon d'AriLeGrand</title>
-<meta name="description" content="48 h de stream non-stop pour le Téléthon : planning, cagnotte et paliers de dons en direct.">
+<meta name="description" content="AriLeGrand streame 48 h non-stop pour le Téléthon. Vos dons débloquent des défis en direct. Objectif 1 000 €.">
 <meta property="og:title" content="Marathon Téléthon 48 h · AriLeGrand">
-<meta property="og:description" content="Du 4 au 6 décembre 2026 sur Twitch. Objectif 1 000 € pour le Téléthon.">
-<meta property="og:image" content="logo.png">
+<meta property="og:description" content="Du 4 au 6 décembre 2026 sur Twitch. Vos dons débloquent des défis en direct. Objectif 1 000 € pour le Téléthon.">
+<meta property="og:image" content="https://arilegrand.github.io/telethon/logos.png">
+<meta property="og:url" content="https://arilegrand.github.io/telethon/">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Inter:wght@400;600;800&display=swap">
 <style>
-/* Une colonne mobile d'abord (max 760px). Monde visuel unique : la cabane Cozy de nuit, thème sombre assumé. */
+/* Une colonne mobile d'abord (max 760px), dans l'ordre où un viewer se pose les questions :
+   c'est quoi / ça en est où / combien / qu'est-ce que mes dons débloquent / quand / à quoi il joue.
+   Monde visuel unique (la cabane Cozy de nuit) : thème sombre assumé. */
 :root {
   --bg: #120c08; --wood: #1f150e; --wood-2: #2a1c12; --line: #4a3220; --bark: #3a2414;
   --fg: #fbeedd; --muted: #c9ad8f; --accent: #ffb066; --accent-2: #ffcf99; --ok: #8fd694; --live: #ff5a5a;
@@ -27,53 +30,60 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
   padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 .wrap { max-width: 760px; margin: 0 auto; padding-block: 20px 64px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-  display: flex; flex-direction: column; gap: 28px; }
+  display: flex; flex-direction: column; gap: 32px; }
 h1, h2 { font-family: var(--pixel); font-weight: 400; margin: 0; line-height: .9; letter-spacing: 2px; color: var(--accent); text-wrap: balance; }
 h1 { font-size: clamp(60px, 15vw, 104px); text-shadow: 6px 6px 0 var(--bark); }
 h2 { font-size: 44px; text-shadow: 4px 4px 0 var(--bark); }
 p { margin: 0; }
 a { color: var(--accent); }
 :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+section { display: grid; gap: 14px; }
+.intro { color: var(--muted); max-width: 60ch; }
 .frame { background: var(--wood); border: 4px solid var(--accent); box-shadow: 0 0 0 3px var(--bark), 6px 6px 0 3px rgba(0,0,0,.45); }
+.k { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
 
-header { display: grid; gap: 14px; }
+header { display: grid; gap: 16px; }
 header .logos { width: 100%; max-width: 620px; height: auto; display: block; }
-header .lead { color: var(--muted); font-size: 18px; max-width: 60ch; }
-header .lead b { color: var(--fg); }
+.lead { color: var(--muted); font-size: 18px; max-width: 60ch; }
+.lead b { color: var(--fg); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; font-weight: 800; text-decoration: none; font-size: 16px;
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; font-weight: 800; text-decoration: none; font-size: 17px;
   border: 4px solid var(--accent); box-shadow: 0 0 0 3px var(--bark), 5px 5px 0 3px rgba(0,0,0,.45); }
 .btn.primary { background: var(--accent); color: #2a1608; }
 .btn.ghost { background: var(--wood); color: var(--accent); }
 .btn:active { transform: translate(2px, 2px); }
+.fine { font-size: 13px; color: var(--muted); }
 
-.player { aspect-ratio: 16 / 9; width: 100%; padding: 0; overflow: hidden; }
-.player iframe { width: 100%; height: 100%; border: 0; display: block; }
-
-.status { padding: 18px 20px; display: grid; gap: 14px; }
+.status { padding: 18px 20px; display: grid; gap: 12px; }
 .row1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
 .clock { font-family: var(--pixel); font-size: 64px; line-height: .9; color: var(--accent); font-variant-numeric: tabular-nums; }
 .badge { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
 .badge.on { color: var(--live); }
 .badge.on::before { content: ""; width: 10px; height: 10px; background: var(--live); box-shadow: 0 0 10px var(--live); }
-.now { display: grid; gap: 4px; }
-.k { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.now { display: grid; gap: 2px; }
 .now .v { font-size: 22px; font-weight: 800; }
 .next { color: var(--muted); font-size: 15px; border-top: 2px dashed var(--line); padding-top: 12px; }
 .next b { color: var(--fg); }
 
+.player { aspect-ratio: 16 / 9; width: 100%; padding: 0; overflow: hidden; }
+.player iframe { width: 100%; height: 100%; border: 0; display: block; }
+
 .money { padding: 18px 20px; display: grid; gap: 12px; }
 .money .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; }
 .total { font-family: var(--pixel); font-size: 72px; line-height: .85; color: var(--accent); font-variant-numeric: tabular-nums; }
-.total small { font-size: 34px; color: var(--muted); }
+.money .of { font-size: 18px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .bar { height: 26px; background: #0c0805; border: 3px solid var(--bark); position: relative; overflow: hidden; }
 .bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: repeating-linear-gradient(90deg, var(--accent) 0 18px, var(--accent-2) 18px 22px); transition: width .8s steps(12); }
 .bar .tick { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,.18); }
-.upd { font-size: 13px; color: var(--muted); }
+.nextgoal { font-size: 17px; }
 .nextgoal b { color: var(--accent); }
-.official { display: grid; gap: 6px; }
-.official .fit { width: 100%; max-width: 500px; height: 100px; overflow: hidden; }
-.official iframe { width: 500px; height: 100px; border: 0; background: transparent; transform-origin: 0 0; display: block; }
+.meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 13px; color: var(--muted); }
+
+.how { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; counter-reset: s; }
+.how li { counter-increment: s; padding: 16px 18px; display: grid; gap: 4px; align-content: start; }
+.how li::before { content: counter(s); font-family: var(--pixel); font-size: 40px; line-height: .8; color: var(--accent); }
+.how b { font-size: 17px; }
+.how span { color: var(--muted); font-size: 15px; }
 
 .ladder, .plan { display: flex; flex-direction: column; }
 .rung { display: grid; grid-template-columns: 34px 92px 1fr; gap: 10px; align-items: baseline; padding: 11px 16px; border-bottom: 2px solid var(--line); }
@@ -87,8 +97,9 @@ header .lead b { color: var(--fg); }
 .rung.next { background: var(--wood-2); box-shadow: inset 4px 0 0 var(--accent); }
 .rung.next .ic { color: var(--accent); }
 .rung.next .t { font-weight: 800; }
+.rung.goal { border-top: 3px solid var(--accent); }
 .rung.goal .m { color: var(--accent-2); }
-.tagline { font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-left: 6px; }
+.tagline { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #2a1608; background: var(--accent); padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
 .day { font-family: var(--pixel); font-size: 26px; color: var(--muted); padding: 12px 16px 4px; letter-spacing: 1px; }
 .blk { display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 10px 16px; border-bottom: 2px solid var(--line); align-items: baseline; }
 .blk .h { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--muted); font-size: 15px; white-space: nowrap; }
@@ -97,9 +108,11 @@ header .lead b { color: var(--fg); }
 .blk.cur { background: var(--wood-2); box-shadow: inset 4px 0 0 var(--live); }
 .blk.cur .h { color: var(--live); }
 .blk.cur .d { font-weight: 800; }
-.blk.prime .h { color: var(--accent); }
+.blk.big .h { color: var(--accent); }
 .blk.sleep .d::after { content: "  zzz"; color: var(--muted); font-family: var(--pixel); }
-footer { color: var(--muted); font-size: 13px; text-align: center; display: grid; gap: 6px; }
+.games { display: flex; flex-wrap: wrap; gap: 10px; }
+.games span { font-family: var(--pixel); font-size: 26px; line-height: 1; color: var(--accent); background: var(--wood); border: 3px solid var(--accent); box-shadow: 0 0 0 2px var(--bark); padding: 6px 12px 8px; }
+footer { color: var(--muted); font-size: 13px; text-align: center; display: grid; gap: 6px; border-top: 2px dashed var(--line); padding-top: 20px; }
 @media (max-width: 420px) {
   .rung { grid-template-columns: 26px 78px 1fr; padding: 10px 12px; }
   .blk { grid-template-columns: 96px 1fr; padding: 10px 12px; }
@@ -109,47 +122,66 @@ footer { color: var(--muted); font-size: 13px; text-align: center; display: grid
 </head>
 <body>
 <div class="wrap">
+
   <header>
     <img class="logos" src="logos.png" alt="AFM-Téléthon, Téléthon Gaming, Téléthon Cup 2026" width="960" height="200">
     <h1>MARATHON 48 H</h1>
-    <p class="lead"><b>AriLeGrand</b> streame 48 h non-stop pour le Téléthon, du vendredi 4 décembre 10 h au dimanche 6 décembre 10 h. Chaque palier de dons débloque un défi.</p>
+    <p class="lead"><b>AriLeGrand</b> streame 48 h non-stop pour le Téléthon, du vendredi 4 décembre 10 h au dimanche 6 décembre 10 h. Chaque don fait avancer la recherche contre les maladies rares, et vos dons débloquent des défis en direct. Objectif : <b>1 000 €</b>.</p>
     <div class="actions">
-      <a class="btn primary" href="https://twitch.tv/arilegrand" target="_blank" rel="noopener">Regarder sur Twitch</a>
-      <a class="btn ghost" href="https://mapage.telethon.fr/TLT-Cup-Global/AriLeGrand" target="_blank" rel="noopener">Faire un don</a>
+      <a class="btn primary" href="https://mapage.telethon.fr/TLT-Cup-Global/AriLeGrand" target="_blank" rel="noopener">Faire un don</a>
+      <a class="btn ghost" href="https://twitch.tv/arilegrand" target="_blank" rel="noopener">Regarder sur Twitch</a>
     </div>
+    <p class="fine">Le don se fait sur la page officielle du Téléthon : paiement sécurisé et réduction fiscale.</p>
   </header>
 
   <section class="status frame" aria-live="polite">
     <div class="row1"><span class="clock" id="clock">—</span><span class="badge" id="badge">—</span></div>
-    <div class="now"><span class="k">En ce moment</span><span class="v" id="nowBlock">—</span></div>
+    <div class="now"><span class="k" id="nowLabel">En ce moment</span><span class="v" id="nowBlock">—</span></div>
     <p class="next" id="next"></p>
   </section>
 
   <section class="player frame" id="playerBox" hidden></section>
 
   <section class="money frame">
-    <div class="top"><span class="total" id="total">— €</span><span class="upd" id="upd">Chargement…</span></div>
+    <span class="k">Cagnotte</span>
+    <div class="top"><span class="total" id="total">— €</span><span class="of">récoltés sur 1&nbsp;000&nbsp;€</span></div>
     <div class="bar" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="1000" aria-label="Cagnotte vers l'objectif de 1 000 €"><i id="fill"></i></div>
     <p class="nextgoal" id="nextgoal"></p>
-    <div class="official">
-      <span class="k">Jauge officielle en direct</span>
-      <div class="fit" id="fit"><iframe title="Jauge officielle Téléthon Cup" loading="lazy"
-        src="https://widgets.afm-telethon.fr/widget/AriLeGrand/objectif?text=Objectif%20T%C3%A9l%C3%A9thon&orient=h&fontsize=16&amount=1000&textcolor=255%2C226%2C184&bgcolor=24%2C14%2C8%2F0.86&totalcolor=255%2C176%2C102"></iframe></div>
-    </div>
+    <div class="meta"><span id="count"></span><span id="upd">Chargement…</span></div>
   </section>
 
-  <section style="display:grid;gap:14px">
+  <section>
+    <h2>COMMENT ÇA MARCHE</h2>
+    <ol class="how">
+      <li class="frame"><b>Vous donnez</b><span>sur la page officielle du Téléthon, même 2 €.</span></li>
+      <li class="frame"><b>La cagnotte monte</b><span>et chaque palier atteint débloque un défi.</span></li>
+      <li class="frame"><b>Ari le fait en live</b><span>pendant le marathon, sur Twitch.</span></li>
+    </ol>
+  </section>
+
+  <section>
     <h2>LES PALIERS</h2>
+    <p class="intro">Ce que vos dons débloquent, palier par palier. Les paliers atteints pendant une sleep cam sont faits au réveil.</p>
     <div class="ladder frame" id="ladder"></div>
   </section>
 
-  <section style="display:grid;gap:14px">
+  <section>
     <h2>LE PLANNING</h2>
+    <p class="intro">Les horaires sont à l'heure de Paris. Le jeu de chaque bloc se choisit sur le moment, selon l'envie et vos votes.</p>
     <div class="plan frame" id="plan"></div>
   </section>
 
+  <section>
+    <h2>LES JEUX POSSIBLES</h2>
+    <p class="intro">Ils ne seront pas tous joués : c'est la liste dans laquelle on pioche.</p>
+    <div class="games">
+      <span>Valorant</span><span>Apex</span><span>Marvel Rivals</span><span>Overwatch</span><span>Minecraft</span><span>Counter-Strike</span>
+      <span>ARC Raiders</span><span>How to Fish</span><span>Big Walk</span><span>Mecha Chameleon</span><span>osu!</span><span>skate.</span>
+    </div>
+  </section>
+
   <footer>
-    <p>Page de suivi du stream d'AriLeGrand pour la Téléthon Cup 2026. Le montant se met à jour automatiquement toutes les quelques minutes.</p>
+    <p>Page de suivi du marathon d'AriLeGrand pour la Téléthon Cup 2026. Le montant est relevé automatiquement toutes les 5 minutes environ ; la jauge du live est toujours la plus à jour.</p>
     <p>Les dons se font uniquement sur la <a href="https://mapage.telethon.fr/TLT-Cup-Global/AriLeGrand" target="_blank" rel="noopener">page de collecte officielle</a>.</p>
   </footer>
 </div>
@@ -160,73 +192,75 @@ footer { color: var(--muted); font-size: 13px; text-align: center; display: grid
   var START = Date.UTC(2026, 11, 4, 9, 0, 0); // vendredi 4 déc. 10 h, heure de Paris
   var HOUR = 3600000, GOAL = 1000;
   var PALIERS = [
-    [25, "Le chat choisit mon perso pour la prochaine partie"],
+    [25, "Vous choisissez son perso pour la prochaine partie"],
     [50, "20 pompes en direct"],
-    [75, "Post-it sur le front pendant 1 h, mot choisi par le chat"],
-    [100, "Défi de jeu sur la partie en cours"],
-    [150, "Moustache au feutre jusqu'au palier suivant"],
-    [200, "Record battu : une partie avec les règles du chat"],
-    [250, "Ari met 50 € de sa poche dans la cagnotte"],
-    [300, "Le chat choisit sa photo de profil et son fond d'écran"],
+    [75, "Un post-it sur le front pendant 1 h, avec le mot de votre choix"],
+    [100, "Un défi imposé sur la partie en cours"],
+    [150, "Une moustache au feutre jusqu'au palier suivant"],
+    [200, "Record de l'an dernier battu : une partie avec vos règles"],
+    [250, "Ari ajoute 50 € de sa poche à la cagnotte"],
+    [300, "Vous choisissez sa photo de profil et son fond d'écran"],
     [400, "Douche froide"],
-    [500, "Mi-chemin : le chat choisit le jeu du prochain bloc"],
+    [500, "Mi-chemin : vous choisissez le jeu du bloc suivant"],
     [650, "BUZZ CUT en direct"],
-    [800, "Le chat choisit la couleur de ses cheveux"],
-    [1000, "Défi YouTube « Immo en 30 jours sur Valorant » + le chat décide du final"],
-    [1200, "Bonus : un stream de 24 h"]
+    [800, "Vous choisissez sa couleur de cheveux"],
+    [1000, "Il lance le défi YouTube « Immortel en 30 jours sur Valorant », et vous décidez de tout le final"],
+    [1200, "Bonus : un stream de 24 h en plus"]
   ];
   var PLAN = [
     { day: "Vendredi 4 décembre" },
-    { s: 0, e: 2, h: "10 h – 12 h", t: "Ouverture + Minecraft chill" },
-    { s: 2, e: 8, h: "12 h – 18 h", t: "Jeux multi avec les potes" },
-    { s: 8, e: 14, h: "18 h – 00 h", t: "Prime : gros défi", prime: 1 },
+    { s: 0, e: 2, h: "10 h – 12 h", t: "Lancement du marathon, Minecraft tranquille" },
+    { s: 2, e: 8, h: "12 h – 18 h", t: "Jeux en équipe avec les potes en vocal" },
+    { s: 8, e: 14, h: "18 h – 00 h", t: "Soirée : premiers gros défis", big: 1 },
     { day: "Samedi 5 décembre" },
-    { s: 14, e: 18, h: "00 h – 04 h", t: "Nuit : jeux chill" },
-    { s: 18, e: 23, h: "04 h – 09 h", t: "Sleep cam n°1", sleep: 1 },
+    { s: 14, e: 18, h: "00 h – 04 h", t: "Nuit : jeux tranquilles" },
+    { s: 18, e: 23, h: "04 h – 09 h", t: "Sleep cam : Ari dort en direct, les dons continuent", sleep: 1 },
     { s: 23, e: 28, h: "09 h – 14 h", t: "Jeu choisi par le chat" },
-    { s: 28, e: 34, h: "14 h – 20 h", t: "Jeux multi avec les potes" },
-    { s: 34, e: 40, h: "20 h – 02 h", t: "Grand moment : sprint vers les 1 000 €", prime: 1 },
+    { s: 28, e: 34, h: "14 h – 20 h", t: "Jeux en équipe avec les potes en vocal" },
+    { s: 34, e: 40, h: "20 h – 02 h", t: "Le grand moment : gros défis et sprint vers les 1 000 €", big: 1 },
     { day: "Dimanche 6 décembre" },
-    { s: 40, e: 44, h: "02 h – 06 h", t: "Sleep cam n°2", sleep: 1 },
-    { s: 44, e: 48, h: "06 h – 10 h", t: "Final + bilan + merci" }
+    { s: 40, e: 44, h: "02 h – 06 h", t: "Sleep cam : dernière sieste en direct", sleep: 1 },
+    { s: 44, e: 48, h: "06 h – 10 h", t: "Final : bilan et remerciements" }
   ];
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function euros(n) { return n.toLocaleString("fr-FR").replace(/\s/g, " ") + " €"; }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
-  function paris(ts) { return new Date(ts).toLocaleString("fr-FR", { timeZone: "Europe/Paris", weekday: "short", hour: "2-digit", minute: "2-digit" }); }
+  function paris(ts) { return new Date(ts).toLocaleString("fr-FR", { timeZone: "Europe/Paris", weekday: "long", hour: "2-digit", minute: "2-digit" }); }
 
-  // ---------- Cagnotte (total.json, mis à jour par GitHub toutes les ~5 min) ----------
+  // ---------- Cagnotte (total.json, relevé par GitHub toutes les ~5 min) ----------
   var total = null, updatedAt = null;
   var bar = $("bar");
   PALIERS.forEach(function (p) { if (p[0] < GOAL) { var k = el("span", "tick"); k.style.left = (p[0] / GOAL * 100) + "%"; bar.appendChild(k); } });
 
   function renderMoney() {
     var t = total || 0;
-    var T = $("total"); T.textContent = "";
-    T.appendChild(document.createTextNode(total == null ? "— " : euros(t) + " "));
-    T.appendChild(el("small", null, "/ " + euros(GOAL)));
+    $("total").textContent = total == null ? "— €" : euros(t);
     $("fill").style.width = Math.min(100, t / GOAL * 100) + "%";
     bar.setAttribute("aria-valuenow", String(Math.min(t, GOAL)));
-    $("upd").textContent = updatedAt ? "Mis à jour " + paris(updatedAt) : (total == null ? "Montant indisponible pour l'instant" : "");
+    var done = PALIERS.filter(function (p) { return t >= p[0]; }).length;
+    $("count").textContent = done + " palier" + (done > 1 ? "s" : "") + " débloqué" + (done > 1 ? "s" : "") + " sur " + PALIERS.length;
+    $("upd").textContent = updatedAt ? "Relevé " + paris(updatedAt) : (total == null ? "Montant indisponible pour l'instant" : "");
     var next = PALIERS.find(function (p) { return p[0] > t; });
     var ng = $("nextgoal"); ng.textContent = "";
     if (next) {
-      ng.appendChild(document.createTextNode("Prochain palier dans "));
+      ng.appendChild(document.createTextNode("Encore "));
       ng.appendChild(el("b", null, euros(next[0] - t)));
-      ng.appendChild(document.createTextNode(" : " + next[1]));
+      ng.appendChild(document.createTextNode(" pour débloquer : " + next[1].charAt(0).toLowerCase() + next[1].slice(1) + "."));
     } else ng.textContent = "Tous les paliers sont débloqués. Merci, vous êtes incroyables !";
+
     var L = $("ladder"); L.textContent = "";
     var seenNext = false;
     PALIERS.forEach(function (p) {
-      var done = t >= p[0], isNext = !done && !seenNext;
+      var ok = t >= p[0], isNext = !ok && !seenNext;
       if (isNext) seenNext = true;
-      var r = el("div", "rung" + (done ? " done" : "") + (isNext ? " next" : "") + (p[0] === GOAL ? " goal" : ""));
-      r.appendChild(el("span", "ic", done ? "✓" : (isNext ? "▶" : "·")));
+      var r = el("div", "rung" + (ok ? " done" : "") + (isNext ? " next" : "") + (p[0] === GOAL ? " goal" : ""));
+      r.appendChild(el("span", "ic", ok ? "✓" : (isNext ? "▶" : "·")));
       r.appendChild(el("span", "m", p[0].toLocaleString("fr-FR").replace(/\s/g, " ") + " €"));
       var tx = el("span", "t", p[1]);
       if (p[0] === GOAL) tx.appendChild(el("span", "tagline", "objectif"));
+      if (p[0] > GOAL) tx.appendChild(el("span", "tagline", "bonus"));
       r.appendChild(tx);
       L.appendChild(r);
     });
@@ -246,7 +280,7 @@ footer { color: var(--muted); font-size: 13px; text-align: center; display: grid
   var P = $("plan");
   PLAN.forEach(function (b) {
     if (b.day) { P.appendChild(el("div", "day", b.day)); return; }
-    var r = el("div", "blk" + (b.sleep ? " sleep" : "") + (b.prime ? " prime" : ""));
+    var r = el("div", "blk" + (b.sleep ? " sleep" : "") + (b.big ? " big" : ""));
     r.dataset.s = b.s; r.dataset.e = b.e;
     r.appendChild(el("span", "h", b.h));
     r.appendChild(el("span", "d", b.t));
@@ -276,37 +310,35 @@ footer { color: var(--muted); font-size: 13px; text-align: center; display: grid
       if (h >= s && h < e) cur = r;
       if (!nxt && h < s) nxt = r;
     });
-    var clock = $("clock"), badge = $("badge");
+    var clock = $("clock"), badge = $("badge"), nx = $("next");
+    nx.textContent = ""; nx.hidden = false;
     if (h < 0) {
       var ms = START - now, d = Math.floor(ms / 86400000), hh = Math.floor(ms % 86400000 / HOUR), m = Math.floor(ms % HOUR / 60000);
       clock.textContent = (d > 0 ? d + " j " : "") + pad(hh) + " h " + pad(m);
       badge.textContent = "avant le départ"; badge.className = "badge";
-      $("nowBlock").textContent = "Le marathon commence vendredi 4 décembre à 10 h";
+      $("nowLabel").textContent = "Départ";
+      $("nowBlock").textContent = "Vendredi 4 décembre à 10 h, sur twitch.tv/arilegrand";
+      nx.appendChild(document.createTextNode("Au programme pour commencer : "));
+      nx.appendChild(el("b", null, PLAN[1].t));
     } else if (h < 48) {
       var H = Math.floor(h), M = Math.floor((h - H) * 60);
       clock.textContent = "H+" + H + " h " + pad(M);
       badge.textContent = "en direct"; badge.className = "badge on";
+      $("nowLabel").textContent = "En ce moment";
       $("nowBlock").textContent = cur ? cur.querySelector(".d").textContent : "En live";
+      if (nxt) {
+        nx.appendChild(document.createTextNode("Ensuite, " + nxt.querySelector(".h").textContent + " : "));
+        nx.appendChild(el("b", null, nxt.querySelector(".d").textContent));
+      } else nx.textContent = "Dernière ligne droite jusqu'à 10 h !";
     } else {
       clock.textContent = "48 H";
       badge.textContent = "terminé"; badge.className = "badge";
-      $("nowBlock").textContent = "Le marathon est terminé. Merci à tous !";
+      $("nowLabel").textContent = "C'est fini";
+      $("nowBlock").textContent = "Merci à toutes et à tous ! La collecte reste ouverte.";
+      nx.hidden = true;
     }
     showPlayer(h >= -0.25 && h < 48.25);
-    var nx = $("next"); nx.textContent = "";
-    if (nxt && h < 48) {
-      nx.hidden = false;
-      nx.appendChild(document.createTextNode("Ensuite, " + nxt.querySelector(".h").textContent + " : "));
-      nx.appendChild(el("b", null, nxt.querySelector(".d").textContent));
-    } else nx.hidden = true;
   }
-
-  // La jauge officielle fait 500 px de large : on la réduit pour qu'elle tienne sur un téléphone
-  function fitGauge() {
-    var box = $("fit"), f = box.querySelector("iframe"), k = Math.min(1, box.clientWidth / 500);
-    f.style.transform = "scale(" + k + ")"; box.style.height = Math.round(100 * k) + "px";
-  }
-  fitGauge(); window.addEventListener("resize", fitGauge);
 
   renderMoney(); loadTotal(); tick();
   setInterval(tick, 30000);
