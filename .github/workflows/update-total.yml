@@ -1,0 +1,51 @@
+name: Mettre à jour le total de la cagnotte
+
+# Lit le montant affiché par le widget officiel Téléthon Cup et l'écrit dans total.json.
+# Toutes les 5 minutes du 1er au 7 décembre (GitHub peut décaler un peu les exécutions).
+on:
+  schedule:
+    - cron: "*/5 * 1-7 12 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-total
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lire le total sur le widget officiel
+        id: read
+        run: |
+          html=$(curl -fsSL --max-time 30 "https://widgets.afm-telethon.fr/widget/AriLeGrand/compteur?orient=h")
+          raw=$(printf '%s' "$html" | grep -oP 'data-hydrate="total">\K[^<]+' | head -n1 || true)
+          total=$(printf '%s' "$raw" | tr -cd '0-9')
+          if [ -z "$total" ]; then
+            echo "::warning::Total introuvable dans la page du widget (valeur lue : '$raw'). total.json n'est pas modifié."
+            exit 0
+          fi
+          echo "total=$total" >> "$GITHUB_OUTPUT"
+          echo "Total lu : $total €"
+
+      - name: Écrire total.json si le montant a changé
+        if: steps.read.outputs.total != ''
+        run: |
+          new=${{ steps.read.outputs.total }}
+          old=$(grep -oP '"total":\s*\K[0-9]+' total.json || echo "")
+          if [ "$new" = "$old" ]; then
+            echo "Montant inchangé ($new €), rien à publier."
+            exit 0
+          fi
+          printf '{"total": %s, "updatedAt": "%s"}\n' "$new" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > total.json
+          git config user.name "telethon-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add total.json
+          git commit -m "Total cagnotte : $new €"
+          git push
