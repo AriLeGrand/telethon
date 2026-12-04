@@ -222,7 +222,7 @@ footer { color: var(--muted); font-size: 13px; text-align: center; display: grid
     bar.setAttribute("aria-valuenow", String(Math.min(t, GOAL)));
     var done = PALIERS.filter(function (p) { return t >= p[0]; }).length;
     $("count").textContent = done + " palier" + (done > 1 ? "s" : "") + " débloqué" + (done > 1 ? "s" : "") + " sur " + PALIERS.length;
-    $("upd").textContent = updatedAt ? "Relevé " + paris(updatedAt) : (total == null ? "Montant indisponible pour l'instant" : "");
+    $("upd").textContent = total == null ? "Montant indisponible pour l'instant" : "Mis à jour automatiquement (quelques minutes de décalage)";
     var next = PALIERS.find(function (p) { return p[0] > t; });
     var ng = $("nextgoal"); ng.textContent = "";
     if (next) {
