@@ -1,51 +1,63 @@
 name: Mettre à jour le total de la cagnotte
 
-# Lit le montant affiché par le widget officiel Téléthon Cup et l'écrit dans total.json.
-# Toutes les 5 minutes du 1er au 7 décembre (GitHub peut décaler un peu les exécutions).
+# Le cron de GitHub est trop irrégulier : ce job tourne en continu pendant ~5 h 45,
+# lit le total du widget officiel toutes les minutes et publie total.json quand il change
+# (au plus une fois toutes les 5 minutes, pour ne pas saturer GitHub Pages).
+# À la fin, il se relance lui-même. Le cron ne sert que de filet de sécurité.
+# Il s'arrête de lui-même après le 7 décembre 2026.
 on:
-  schedule:
-    - cron: "*/5 * 1-7 12 *"
   workflow_dispatch:
+  schedule:
+    - cron: "*/30 * 1-7 12 *"
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: update-total
   cancel-in-progress: false
 
 jobs:
-  update:
+  poll:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
 
-      - name: Lire le total sur le widget officiel
-        id: read
+      - name: Relever le total en continu
+        env:
+          URL: https://widgets.afm-telethon.fr/widget/AriLeGrand/compteur?orient=h
         run: |
-          html=$(curl -fsSL --max-time 30 "https://widgets.afm-telethon.fr/widget/AriLeGrand/compteur?orient=h")
-          raw=$(printf '%s' "$html" | grep -oP 'data-hydrate="total">\K[^<]+' | head -n1 || true)
-          total=$(printf '%s' "$raw" | tr -cd '0-9')
-          if [ -z "$total" ]; then
-            echo "::warning::Total introuvable dans la page du widget (valeur lue : '$raw'). total.json n'est pas modifié."
-            exit 0
-          fi
-          echo "total=$total" >> "$GITHUB_OUTPUT"
-          echo "Total lu : $total €"
-
-      - name: Écrire total.json si le montant a changé
-        if: steps.read.outputs.total != ''
-        run: |
-          new=${{ steps.read.outputs.total }}
-          old=$(grep -oP '"total":\s*\K[0-9]+' total.json || echo "")
-          if [ "$new" = "$old" ]; then
-            echo "Montant inchangé ($new €), rien à publier."
-            exit 0
-          fi
-          printf '{"total": %s, "updatedAt": "%s"}\n' "$new" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > total.json
           git config user.name "telethon-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add total.json
-          git commit -m "Total cagnotte : $new €"
-          git push
+          end=$((SECONDS + 345*60))
+          last_push=-9999
+          while [ $SECONDS -lt $end ]; do
+            if [ "$(date -u +%Y%m%d)" -gt 20261207 ]; then echo "Événement terminé, arrêt."; exit 0; fi
+            raw=$(curl -fsSL --max-time 30 "$URL" | grep -oP 'data-hydrate="total">\K[^<]+' | head -n1 || true)
+            new=$(printf '%s' "$raw" | tr -cd '0-9')
+            old=$(grep -oP '"total":\s*\K[0-9]+' total.json || echo "")
+            if [ -z "$new" ]; then
+              echo "::warning::Total introuvable (lu : '$raw')"
+            elif [ "$new" != "$old" ] && [ $((SECONDS - last_push)) -ge 300 ]; then
+              printf '{"total": %s, "updatedAt": "%s"}\n' "$new" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > total.json
+              git add total.json
+              git commit -q -m "Total cagnotte : $new €"
+              if git pull -q --rebase && git push -q; then
+                echo "$(date -u +%H:%M) publié : $new €"; last_push=$SECONDS
+              else
+                echo "::warning::Push refusé, nouvel essai au prochain tour"; git reset -q --hard origin/main
+              fi
+            fi
+            sleep 60
+          done
+
+      - name: Se relancer pour les 6 heures suivantes
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(date -u +%Y%m%d)" -le 20261207 ]; then
+            gh workflow run update-total.yml --repo "$GITHUB_REPOSITORY" --ref main
+          fi
